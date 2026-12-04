@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>E2E テスト用ページ</title>
-  <!-- ここに GTM の head 用のコード（「Google Tag Manager」から「End Google Tag Manager」まで）を貼る -->
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5H6P23FG');</script>
+  <!-- End Google Tag Manager -->
   <style>
     body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.7; }
     .phone { font-size: 2em; font-weight: bold; }
@@ -14,14 +20,18 @@
   </style>
 </head>
 <body>
-  <!-- ここに GTM の body 用のコード（「Google Tag Manager (noscript)」から「End Google Tag Manager (noscript)」まで）を貼る -->
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5H6P23FG"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <h1>E2E テスト用ページ</h1>
   <p>このページは動作確認用です。</p>
 
   <p>お電話はこちら</p>
-  <!-- class は GTM連携ツールで設定したセレクターに合わせる -->
-  <p><a class="__SELECTOR_CLASS__ phone" href="tel:0000000000">00-0000-0000</a></p>
+  <!-- class の ct3_telno は、GTM連携ツールが作る発番タグのセレクター（固定） -->
+  <p><a class="ct3_telno phone" href="tel:0000000000">00-0000-0000</a></p>
+  <p>（番号が 00-0000-0000 のままなら、差し替わっていない）</p>
 
   <h2>確認用</h2>
   <table>
