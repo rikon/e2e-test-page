@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>E2E テスト用ページ</title>
+  <!-- ここに GTM の head 用のコード（「Google Tag Manager」から「End Google Tag Manager」まで）を貼る -->
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.7; }
+    .phone { font-size: 2em; font-weight: bold; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; word-break: break-all; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <!-- ここに GTM の body 用のコード（「Google Tag Manager (noscript)」から「End Google Tag Manager (noscript)」まで）を貼る -->
+
+  <h1>E2E テスト用ページ</h1>
+  <p>このページは動作確認用です。</p>
+
+  <p>お電話はこちら</p>
+  <!-- class は GTM連携ツールで設定したセレクターに合わせる -->
+  <p><a class="__SELECTOR_CLASS__ phone" href="tel:0000000000">00-0000-0000</a></p>
+
+  <h2>確認用</h2>
+  <table>
+    <tr><th>URL の yclid</th><td id="url-yclid"></td></tr>
+    <tr><th>URL の utm_source</th><td id="url-utm"></td></tr>
+    <tr><th>localStorage の値</th><td id="storage"></td></tr>
+  </table>
+  <p><button type="button" id="clear">localStorage を消す</button>（前回の yclid が残っていると、その値が使われるため）</p>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      document.getElementById('url-yclid').textContent = params.get('yclid') || '（なし）';
+      document.getElementById('url-utm').textContent = params.get('utm_source') || '（なし）';
+      function showStorage() {
+        var items = [];
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i);
+            items.push(key + ' = ' + localStorage.getItem(key));
+          }
+        } catch (e) {
+          items.push('（読めない）');
+        }
+        document.getElementById('storage').textContent = items.length ? items.join(' / ') : '（なし）';
+      }
+      showStorage();
+      document.getElementById('clear').addEventListener('click', function () {
+        try { localStorage.clear(); } catch (e) {}
+        showStorage();
+      });
+    })();
+  </script>
+</body>
+</html>
