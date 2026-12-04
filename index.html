@@ -19,7 +19,7 @@
     th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; word-break: break-all; font-size: 0.9em; }
   </style>
 </head>
-<body>
+<body onload="if (typeof getTrackingPhone === 'function') { getTrackingPhone(); }">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5H6P23FG"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -32,6 +32,8 @@
   <!-- class の ct3_telno は、GTM連携ツールが作る発番タグのセレクター（固定） -->
   <p><a class="ct3_telno phone" href="tel:0000000000">00-0000-0000</a></p>
   <p>（番号が 00-0000-0000 のままなら、差し替わっていない）</p>
+  <!-- GTM連携ツールのマニュアルのとおり、ページから getTrackingPhone() を呼ぶ。読み込み時（body onload）に呼び、タグの読み込みが間に合わなかった場合のためにボタンも置く -->
+  <p><button type="button" onclick="if (typeof getTrackingPhone === 'function') { getTrackingPhone(); document.getElementById('call-status').textContent = '呼び出した'; } else { document.getElementById('call-status').textContent = 'getTrackingPhone がまだない（発番タグが動いていない）'; }">発番する（getTrackingPhone を呼ぶ）</button> <span id="call-status"></span></p>
 
   <h2>確認用</h2>
   <table>
